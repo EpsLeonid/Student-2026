@@ -1,0 +1,836 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD25\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">18.12.2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">16:21:22</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc" class="file"><acronym title="C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc">C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">164</td></tr>
+</table>
+</td>
+</table><a name="ID2JLU1OITL02SD23VSS3ZRDTOMOSGRSU5PB3Z3AGDHNRUT0BSHCJC"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDUJ3HCUBTV33KBGRTJEIOZELGUEG0CE3MMSYXT0NP3QW3BZ01AE4">Clearance Constraint (Gap=0.2mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDOML4IYQ1O3Y2EDFYRR0K3H3N4C32DBB2SOISONFBJRORJEI1FOKK">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXKAS4TC1EB4OJCH1PVNK3ODPLORJJNVI0GQKABLDR1MDUVDQG3OJ">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">49</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID20KS0H32C2FPCZO0RKEUGE2ALIWRDWD5LVU22PLMOULHDLTXDX3D">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDVZPZUSGOXN4VHWEVLRDEPGIPWEAZQOKARE0GOCEOSFLGFUNRAYDK">Width Constraint (Min=0.254mm) (Max=0.254mm) (Preferred=0.254mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDD4LH05ZMKWNHECIZNYLW4ITBNIOI5AJ3BX2C3RCOHCP42VN1JNVP">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDCYYIEE4V3EZDBWP1DGGER05RCDQ1RJMTLPHFP4J3Q5O2FKPHBBUH">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDMJMGZDXXXBMTKTGNP3LUPUGM3OE5AV2Z2XFK1NDXPWS4ZLCM1FGE">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDZCRPPKTIGIPSOP4YLMM0P5OWIPEGYQML4OHWLHCESLHV34SD3LPJ">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDYRZSLBZ1ZZCFN5LUYZ2OWL2YXJBEL30PMY3K5UCZLXPWTUXGIMMG">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">112</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDLWI5TZBJUXP3PEDTKF04Y2B1JN2X0B25VNXGQXL35G4ZCMMHLYF">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</a></td>
+<td class="column2">1</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDHCJV2VDO4VSEJJKPDMHEZGQHBGRWX4QHTZHTIOJ3QJMETB3H533E">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">2</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDQIGWFAFIKMJZHX0PFS2TJQ3YPPUQBFL4KC0BDEHWJJPBEYCURJBI">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID1OHC2NS4RQMDFOQ4VIVQHA4H2O0XUO3VICNABMFYYZU0ZLYYNLBF">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">164</td>
+</tr>
+</table><br><a name="IDXKAS4TC1EB4OJCH1PVNK3ODPLORJJNVI0GQKABLDR1MDUVDQG3OJ"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5087.575mil|Location2.X=5210.575mil|Location1.Y=2006.906mil|Location2.Y=2062.15mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5087.575mil|Location2.X=5210.575mil|Location1.Y=2006.906mil|Location2.Y=2062.15mil|Absolute=True">Un-Routed Net Constraint: Net NetC1_2 Between Pad C1-2(129.826mm,51.677mm) on Top Layer [Unplated] And Pad R2-1(131.747mm,51.677mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5087.575mil|Location2.X=5134.945mil|Location1.Y=1832.378mil|Location2.Y=2062.15mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5087.575mil|Location2.X=5134.945mil|Location1.Y=1832.378mil|Location2.Y=2062.15mil|Absolute=True">Un-Routed Net Constraint: Net NetC1_2 Between Pad R5-2(129.826mm,47.244mm) on Top Layer [Unplated] And Pad C1-2(129.826mm,51.677mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5163.205mil|Location2.X=5364.945mil|Location1.Y=1832.378mil|Location2.Y=1887.622mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5163.205mil|Location2.X=5364.945mil|Location1.Y=1832.378mil|Location2.Y=1887.622mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad C2-1(131.747mm,47.244mm) on Top Layer [Unplated] And Pad R4-1(135.668mm,47.244mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5008.835mil|Location2.X=5210.575mil|Location1.Y=1832.378mil|Location2.Y=1887.622mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5008.835mil|Location2.X=5210.575mil|Location1.Y=1832.378mil|Location2.Y=1887.622mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad R5-1(127.826mm,47.244mm) on Top Layer [Unplated] And Pad C2-1(131.747mm,47.244mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5241.945mil|Location2.X=5289.315mil|Location1.Y=1832.378mil|Location2.Y=2062.15mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5241.945mil|Location2.X=5289.315mil|Location1.Y=1832.378mil|Location2.Y=2062.15mil|Absolute=True">Un-Routed Net Constraint: Net NetC2_2 Between Pad C2-2(133.747mm,47.244mm) on Top Layer [Unplated] And Pad R2-2(133.747mm,51.677mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5567.378mil|Location2.X=5737.622mil|Location1.Y=1622.575mil|Location2.Y=1669.945mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5567.378mil|Location2.X=5737.622mil|Location1.Y=1622.575mil|Location2.Y=1669.945mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad C3-1(142.113mm,41.815mm) on Top Layer [Unplated] And Pad C4-1(145.034mm,41.815mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5317.575mil|Location2.X=5622.622mil|Location1.Y=1622.575mil|Location2.Y=1887.622mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5317.575mil|Location2.X=5622.622mil|Location1.Y=1622.575mil|Location2.Y=1887.622mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad R4-1(135.668mm,47.244mm) on Top Layer [Unplated] And Pad C3-1(142.113mm,41.815mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5567.378mil|Location2.X=5737.622mil|Location1.Y=1701.315mil|Location2.Y=1748.685mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5567.378mil|Location2.X=5737.622mil|Location1.Y=1701.315mil|Location2.Y=1748.685mil|Absolute=True">Un-Routed Net Constraint: Net +5 Between Pad C3-2(142.113mm,43.815mm) on Top Layer [Unplated] And Pad C4-2(145.034mm,43.815mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5682.378mil|Location2.X=5852.622mil|Location1.Y=1622.575mil|Location2.Y=1669.945mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5682.378mil|Location2.X=5852.622mil|Location1.Y=1622.575mil|Location2.Y=1669.945mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad C4-1(145.034mm,41.815mm) on Top Layer [Unplated] And Pad C5-1(147.955mm,41.815mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5682.378mil|Location2.X=5852.622mil|Location1.Y=1701.315mil|Location2.Y=1748.685mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5682.378mil|Location2.X=5852.622mil|Location1.Y=1701.315mil|Location2.Y=1748.685mil|Absolute=True">Un-Routed Net Constraint: Net +5 Between Pad C4-2(145.034mm,43.815mm) on Top Layer [Unplated] And Pad C5-2(147.955mm,43.815mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5682.378mil|Location2.X=5737.622mil|Location1.Y=1701.315mil|Location2.Y=1919.709mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5682.378mil|Location2.X=5737.622mil|Location1.Y=1701.315mil|Location2.Y=1919.709mil|Absolute=True">Un-Routed Net Constraint: Net +5 Between Pad U2-6(144.784mm,48.334mm) on Top Layer [Unplated] And Pad C4-2(145.034mm,43.815mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5797.378mil|Location2.X=5869.748mil|Location1.Y=1622.575mil|Location2.Y=1902.977mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5797.378mil|Location2.X=5869.748mil|Location1.Y=1622.575mil|Location2.Y=1902.977mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad C5-1(147.955mm,41.815mm) on Top Layer [Unplated] And Pad U1-12(148.85mm,47.809mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5396.315mil|Location2.X=5542.622mil|Location1.Y=2006.906mil|Location2.Y=2062.15mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5396.315mil|Location2.X=5542.622mil|Location1.Y=2006.906mil|Location2.Y=2062.15mil|Absolute=True">Un-Routed Net Constraint: Net NetR1_1 Between Pad R3-2(137.668mm,51.677mm) on Top Layer [Unplated] And Pad R1-1(140.081mm,51.677mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5487.378mil|Location2.X=5669.709mil|Location1.Y=1960.921mil|Location2.Y=2058.213mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5487.378mil|Location2.X=5669.709mil|Location1.Y=1960.921mil|Location2.Y=2058.213mil|Absolute=True">Un-Routed Net Constraint: Net NetR1_1 Between Pad R1-1(140.081mm,51.677mm) on Top Layer [Unplated] And Pad U2-2(143.584mm,50.034mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5487.378mil|Location2.X=5669.709mil|Location1.Y=1980.606mil|Location2.Y=2136.953mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5487.378mil|Location2.X=5669.709mil|Location1.Y=1980.606mil|Location2.Y=2136.953mil|Absolute=True">Un-Routed Net Constraint: Net NetR1_2 Between Pad R1-2(140.081mm,53.677mm) on Top Layer [Unplated] And Pad U2-1(143.584mm,50.534mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5241.945mil|Location2.X=5364.945mil|Location1.Y=2006.906mil|Location2.Y=2062.15mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5241.945mil|Location2.X=5364.945mil|Location1.Y=2006.906mil|Location2.Y=2062.15mil|Absolute=True">Un-Routed Net Constraint: Net NetC2_2 Between Pad R2-2(133.747mm,51.677mm) on Top Layer [Unplated] And Pad R3-1(135.668mm,51.677mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5396.315mil|Location2.X=5542.622mil|Location1.Y=1832.378mil|Location2.Y=1887.622mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5396.315mil|Location2.X=5542.622mil|Location1.Y=1832.378mil|Location2.Y=1887.622mil|Absolute=True">Un-Routed Net Constraint: Net NetR4_2 Between Pad R4-2(137.668mm,47.244mm) on Top Layer [Unplated] And Pad R6-1(140.081mm,47.244mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5487.378mil|Location2.X=5669.709mil|Location1.Y=1836.315mil|Location2.Y=1959.079mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5487.378mil|Location2.X=5669.709mil|Location1.Y=1836.315mil|Location2.Y=1959.079mil|Absolute=True">Un-Routed Net Constraint: Net NetR4_2 Between Pad R6-1(140.081mm,47.244mm) on Top Layer [Unplated] And Pad U2-3(143.584mm,49.534mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5487.378mil|Location2.X=5669.709mil|Location1.Y=1757.575mil|Location2.Y=1939.394mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5487.378mil|Location2.X=5669.709mil|Location1.Y=1757.575mil|Location2.Y=1939.394mil|Absolute=True">Un-Routed Net Constraint: Net NetR6_2 Between Pad R6-2(140.081mm,45.244mm) on Top Layer [Unplated] And Pad U2-4(143.584mm,49.034mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5968.835mil|Location2.X=6086.283mil|Location1.Y=1861.512mil|Location2.Y=1902.977mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5968.835mil|Location2.X=6086.283mil|Location1.Y=1861.512mil|Location2.Y=1902.977mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U1-6(151.85mm,47.809mm) on Top Layer [Unplated] And Pad U1-1(154.35mm,47.809mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5869.748mil|Location1.Y=1861.512mil|Location2.Y=1939.984mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5869.748mil|Location1.Y=1861.512mil|Location2.Y=1939.984mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U1-14(148.125mm,49.034mm) on Top Layer [Unplated] And Pad U1-12(148.85mm,47.809mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5850.724mil|Location2.X=5928.803mil|Location1.Y=1861.512mil|Location2.Y=1902.977mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5850.724mil|Location2.X=5928.803mil|Location1.Y=1861.512mil|Location2.Y=1902.977mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U1-12(148.85mm,47.809mm) on Top Layer [Unplated] And Pad U1-9(150.35mm,47.809mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5750.291mil|Location2.X=5852.425mil|Location1.Y=1901.276mil|Location2.Y=1939.394mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5750.291mil|Location2.X=5852.425mil|Location1.Y=1901.276mil|Location2.Y=1939.394mil|Absolute=True">Un-Routed Net Constraint: Net NetU1_13 Between Pad U2-9(146.484mm,49.034mm) on Top Layer [Unplated] And Pad U1-13(148.125mm,48.534mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5852.425mil|Location1.Y=1920.961mil|Location2.Y=1999.04mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5852.425mil|Location1.Y=1920.961mil|Location2.Y=1999.04mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U1-14(148.125mm,49.034mm) on Top Layer [Unplated] And Pad U1-17(148.125mm,50.534mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5750.291mil|Location2.X=5852.425mil|Location1.Y=1940.646mil|Location2.Y=1959.669mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5750.291mil|Location2.X=5852.425mil|Location1.Y=1940.646mil|Location2.Y=1959.669mil|Absolute=True">Un-Routed Net Constraint: Net NetU1_15 Between Pad U2-10(146.484mm,49.534mm) on Top Layer [Unplated] And Pad U1-15(148.125mm,49.534mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5750.291mil|Location2.X=5852.425mil|Location1.Y=1960.331mil|Location2.Y=1979.354mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5750.291mil|Location2.X=5852.425mil|Location1.Y=1960.331mil|Location2.Y=1979.354mil|Absolute=True">Un-Routed Net Constraint: Net NetU1_16 Between Pad U2-11(146.484mm,50.034mm) on Top Layer [Unplated] And Pad U1-16(148.125mm,50.034mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5852.425mil|Location1.Y=1980.016mil|Location2.Y=2038.41mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5852.425mil|Location1.Y=1980.016mil|Location2.Y=2038.41mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U1-17(148.125mm,50.534mm) on Top Layer [Unplated] And Pad U1-19(148.125mm,51.534mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5852.425mil|Location1.Y=1999.701mil|Location2.Y=2058.095mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5852.425mil|Location1.Y=1999.701mil|Location2.Y=2058.095mil|Absolute=True">Un-Routed Net Constraint: Net +3V3 Between Pad U1-18(148.125mm,51.034mm) on Top Layer [Unplated] And Pad U1-20(148.125mm,52.034mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5948.488mil|Location1.Y=1861.512mil|Location2.Y=2018.725mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5948.488mil|Location1.Y=1861.512mil|Location2.Y=2018.725mil|Absolute=True">Un-Routed Net Constraint: Net +3V3 Between Pad U1-18(148.125mm,51.034mm) on Top Layer [Unplated] And Pad U1-8(150.85mm,47.809mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5869.748mil|Location1.Y=2019.386mil|Location2.Y=2176.599mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5869.748mil|Location1.Y=2019.386mil|Location2.Y=2176.599mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U1-19(148.125mm,51.534mm) on Top Layer [Unplated] And Pad U1-25(148.85mm,54.759mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5730.606mil|Location2.X=5852.425mil|Location1.Y=2000.291mil|Location2.Y=2038.41mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5730.606mil|Location2.X=5852.425mil|Location1.Y=2000.291mil|Location2.Y=2038.41mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U2-13(145.784mm,51.234mm) on Top Layer [Unplated] And Pad U1-19(148.125mm,51.534mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5949.15mil|Location2.X=6066.598mil|Location1.Y=1861.512mil|Location2.Y=1902.977mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5949.15mil|Location2.X=6066.598mil|Location1.Y=1861.512mil|Location2.Y=1902.977mil|Absolute=True">Un-Routed Net Constraint: Net +1V8 Between Pad U1-7(151.35mm,47.809mm) on Top Layer [Unplated] And Pad U1-2(153.85mm,47.809mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5852.425mil|Location1.Y=2039.071mil|Location2.Y=2097.465mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5852.425mil|Location1.Y=2039.071mil|Location2.Y=2097.465mil|Absolute=True">Un-Routed Net Constraint: Net +3V3 Between Pad U1-20(148.125mm,52.034mm) on Top Layer [Unplated] And Pad U1-22(148.125mm,53.034mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5852.425mil|Location1.Y=2078.441mil|Location2.Y=2136.835mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5852.425mil|Location1.Y=2078.441mil|Location2.Y=2136.835mil|Absolute=True">Un-Routed Net Constraint: Net +3V3 Between Pad U1-22(148.125mm,53.034mm) on Top Layer [Unplated] And Pad U1-24(148.125mm,54.034mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5889.433mil|Location1.Y=2117.811mil|Location2.Y=2176.599mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5810.961mil|Location2.X=5889.433mil|Location1.Y=2117.811mil|Location2.Y=2176.599mil|Absolute=True">Un-Routed Net Constraint: Net +3V3 Between Pad U1-24(148.125mm,54.034mm) on Top Layer [Unplated] And Pad U1-26(149.35mm,54.759mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5850.724mil|Location2.X=5909.118mil|Location1.Y=2135.134mil|Location2.Y=2176.599mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5850.724mil|Location2.X=5909.118mil|Location1.Y=2135.134mil|Location2.Y=2176.599mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U1-25(148.85mm,54.759mm) on Top Layer [Unplated] And Pad U1-27(149.85mm,54.759mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5890.094mil|Location2.X=5928.803mil|Location1.Y=2135.134mil|Location2.Y=2176.599mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5890.094mil|Location2.X=5928.803mil|Location1.Y=2135.134mil|Location2.Y=2176.599mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U1-27(149.85mm,54.759mm) on Top Layer [Unplated] And Pad U1-28(150.35mm,54.759mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5909.779mil|Location2.X=5948.488mil|Location1.Y=2135.134mil|Location2.Y=2176.599mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5909.779mil|Location2.X=5948.488mil|Location1.Y=2135.134mil|Location2.Y=2176.599mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U1-28(150.35mm,54.759mm) on Top Layer [Unplated] And Pad U1-29(150.85mm,54.759mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5929.465mil|Location2.X=6086.283mil|Location1.Y=2135.134mil|Location2.Y=2176.599mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5929.465mil|Location2.X=6086.283mil|Location1.Y=2135.134mil|Location2.Y=2176.599mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U1-29(150.85mm,54.759mm) on Top Layer [Unplated] And Pad U1-36(154.35mm,54.759mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5949.15mil|Location2.X=6066.598mil|Location1.Y=2135.134mil|Location2.Y=2176.599mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5949.15mil|Location2.X=6066.598mil|Location1.Y=2135.134mil|Location2.Y=2176.599mil|Absolute=True">Un-Routed Net Constraint: Net +1V8 Between Pad U1-30(151.35mm,54.759mm) on Top Layer [Unplated] And Pad U1-35(153.85mm,54.759mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5949.15mil|Location2.X=5968.173mil|Location1.Y=1861.512mil|Location2.Y=2176.599mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5949.15mil|Location2.X=5968.173mil|Location1.Y=1861.512mil|Location2.Y=2176.599mil|Absolute=True">Un-Routed Net Constraint: Net +1V8 Between Pad U1-30(151.35mm,54.759mm) on Top Layer [Unplated] And Pad U1-7(151.35mm,47.809mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5909.779mil|Location2.X=5987.858mil|Location1.Y=1861.512mil|Location2.Y=1902.977mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5909.779mil|Location2.X=5987.858mil|Location1.Y=1861.512mil|Location2.Y=1902.977mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U1-9(150.35mm,47.809mm) on Top Layer [Unplated] And Pad U1-6(151.85mm,47.809mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5730.606mil|Location2.X=5783.882mil|Location1.Y=1886.118mil|Location2.Y=1998.449mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5730.606mil|Location2.X=5783.882mil|Location1.Y=1886.118mil|Location2.Y=1998.449mil|Absolute=True">Un-Routed Net Constraint: Net +5 Between Pad U2-8(145.784mm,48.334mm) on Top Layer [Unplated] And Pad U2-12(146.484mm,50.534mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5710.921mil|Location2.X=5748.449mil|Location1.Y=2000.291mil|Location2.Y=2033.882mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5710.921mil|Location2.X=5748.449mil|Location1.Y=2000.291mil|Location2.Y=2033.882mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U2-14(145.284mm,51.234mm) on Top Layer [Unplated] And Pad U2-13(145.784mm,51.234mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5691.236mil|Location2.X=5728.764mil|Location1.Y=2000.291mil|Location2.Y=2033.882mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5691.236mil|Location2.X=5728.764mil|Location1.Y=2000.291mil|Location2.Y=2033.882mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U2-15(144.784mm,51.234mm) on Top Layer [Unplated] And Pad U2-14(145.284mm,51.234mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5671.551mil|Location2.X=5709.079mil|Location1.Y=2000.291mil|Location2.Y=2033.882mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5671.551mil|Location2.X=5709.079mil|Location1.Y=2000.291mil|Location2.Y=2033.882mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U2-16(144.284mm,51.234mm) on Top Layer [Unplated] And Pad U2-15(144.784mm,51.234mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5671.551mil|Location2.X=5709.079mil|Location1.Y=1886.118mil|Location2.Y=1919.709mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5671.551mil|Location2.X=5709.079mil|Location1.Y=1886.118mil|Location2.Y=1919.709mil|Absolute=True">Un-Routed Net Constraint: Net +5 Between Pad U2-5(144.284mm,48.334mm) on Top Layer [Unplated] And Pad U2-6(144.784mm,48.334mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5691.236mil|Location2.X=5728.764mil|Location1.Y=1886.118mil|Location2.Y=1919.709mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5691.236mil|Location2.X=5728.764mil|Location1.Y=1886.118mil|Location2.Y=1919.709mil|Absolute=True">Un-Routed Net Constraint: Net +5 Between Pad U2-6(144.784mm,48.334mm) on Top Layer [Unplated] And Pad U2-7(145.284mm,48.334mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5710.921mil|Location2.X=5748.449mil|Location1.Y=1886.118mil|Location2.Y=1919.709mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5710.921mil|Location2.X=5748.449mil|Location1.Y=1886.118mil|Location2.Y=1919.709mil|Absolute=True">Un-Routed Net Constraint: Net +5 Between Pad U2-7(145.284mm,48.334mm) on Top Layer [Unplated] And Pad U2-8(145.784mm,48.334mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDYRZSLBZ1ZZCFN5LUYZ2OWL2YXJBEL30PMY3K5UCZLXPWTUXGIMMG"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6061.304mil|Location2.X=6072.554mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6061.304mil|Location2.X=6072.554mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-1(154.35mm,47.809mm) on Top Layer And Pad U1-2(153.85mm,47.809mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6079.808mil|Location2.X=6091.058mil|Location1.Y=1896.501mil|Location2.Y=1907.751mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6079.808mil|Location2.X=6091.058mil|Location1.Y=1896.501mil|Location2.Y=1907.751mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.081mm &lt; 0.254mm) Between Pad U1-1(154.35mm,47.809mm) on Top Layer And Pad U1-48(155.075mm,48.534mm) on Top Layer [Top Solder] Mask Sliver [0.081mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6073.903mil|Location2.X=6085.153mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6073.903mil|Location2.X=6085.153mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-1(154.35mm,47.809mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5884.139mil|Location2.X=5895.389mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5884.139mil|Location2.X=5895.389mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-10(149.85mm,47.809mm) on Top Layer And Pad U1-11(149.35mm,47.809mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5896.737mil|Location2.X=5907.987mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5896.737mil|Location2.X=5907.987mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-10(149.85mm,47.809mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5903.824mil|Location2.X=5915.074mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5903.824mil|Location2.X=5915.074mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-10(149.85mm,47.809mm) on Top Layer And Pad U1-9(150.35mm,47.809mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5864.454mil|Location2.X=5875.704mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5864.454mil|Location2.X=5875.704mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-11(149.35mm,47.809mm) on Top Layer And Pad U1-12(148.85mm,47.809mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5877.052mil|Location2.X=5888.302mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5877.052mil|Location2.X=5888.302mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-11(149.35mm,47.809mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5845.95mil|Location2.X=5857.2mil|Location1.Y=1896.501mil|Location2.Y=1907.751mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5845.95mil|Location2.X=5857.2mil|Location1.Y=1896.501mil|Location2.Y=1907.751mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.081mm &lt; 0.254mm) Between Pad U1-12(148.85mm,47.809mm) on Top Layer And Pad U1-13(148.125mm,48.534mm) on Top Layer [Top Solder] Mask Sliver [0.081mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5857.367mil|Location2.X=5868.617mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5857.367mil|Location2.X=5868.617mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-12(148.85mm,47.809mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=1915.005mil|Location2.Y=1926.255mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=1915.005mil|Location2.Y=1926.255mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-13(148.125mm,48.534mm) on Top Layer And Pad U1-14(148.125mm,49.034mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=1902.407mil|Location2.Y=1913.657mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=1902.407mil|Location2.Y=1913.657mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-13(148.125mm,48.534mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=1934.69mil|Location2.Y=1945.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=1934.69mil|Location2.Y=1945.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-14(148.125mm,49.034mm) on Top Layer And Pad U1-15(148.125mm,49.534mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=1922.092mil|Location2.Y=1933.342mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=1922.092mil|Location2.Y=1933.342mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-14(148.125mm,49.034mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=1954.375mil|Location2.Y=1965.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=1954.375mil|Location2.Y=1965.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-15(148.125mm,49.534mm) on Top Layer And Pad U1-16(148.125mm,50.034mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=1941.777mil|Location2.Y=1953.027mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=1941.777mil|Location2.Y=1953.027mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-15(148.125mm,49.534mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=1974.06mil|Location2.Y=1985.31mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=1974.06mil|Location2.Y=1985.31mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-16(148.125mm,50.034mm) on Top Layer And Pad U1-17(148.125mm,50.534mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=1961.462mil|Location2.Y=1972.712mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=1961.462mil|Location2.Y=1972.712mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-16(148.125mm,50.034mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=1993.745mil|Location2.Y=2004.995mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=1993.745mil|Location2.Y=2004.995mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-17(148.125mm,50.534mm) on Top Layer And Pad U1-18(148.125mm,51.034mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=1981.147mil|Location2.Y=1992.397mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=1981.147mil|Location2.Y=1992.397mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-17(148.125mm,50.534mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=2013.43mil|Location2.Y=2024.68mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=2013.43mil|Location2.Y=2024.68mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-18(148.125mm,51.034mm) on Top Layer And Pad U1-19(148.125mm,51.534mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=2000.832mil|Location2.Y=2012.082mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=2000.832mil|Location2.Y=2012.082mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-18(148.125mm,51.034mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=2033.115mil|Location2.Y=2044.365mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=2033.115mil|Location2.Y=2044.365mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-19(148.125mm,51.534mm) on Top Layer And Pad U1-20(148.125mm,52.034mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=2020.517mil|Location2.Y=2031.767mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=2020.517mil|Location2.Y=2031.767mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-19(148.125mm,51.534mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6041.619mil|Location2.X=6052.869mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6041.619mil|Location2.X=6052.869mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-2(153.85mm,47.809mm) on Top Layer And Pad U1-3(153.35mm,47.809mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6054.217mil|Location2.X=6065.467mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6054.217mil|Location2.X=6065.467mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-2(153.85mm,47.809mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=2052.8mil|Location2.Y=2064.05mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=2052.8mil|Location2.Y=2064.05mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-20(148.125mm,52.034mm) on Top Layer And Pad U1-21(148.125mm,52.534mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=2040.202mil|Location2.Y=2051.452mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=2040.202mil|Location2.Y=2051.452mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-20(148.125mm,52.034mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=2072.485mil|Location2.Y=2083.735mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5840.044mil|Location2.X=5851.294mil|Location1.Y=2072.485mil|Location2.Y=2083.735mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-21(148.125mm,52.534mm) on Top Layer And Pad U1-22(148.125mm,53.034mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=2059.887mil|Location2.Y=2071.137mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=2059.887mil|Location2.Y=2071.137mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-21(148.125mm,52.534mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5812.092mil|Location2.X=5823.342mil|Location1.Y=2092.17mil|Location2.Y=2103.42mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5812.092mil|Location2.X=5823.342mil|Location1.Y=2092.17mil|Location2.Y=2103.42mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-22(148.125mm,53.034mm) on Top Layer And Pad U1-23(148.125mm,53.534mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=2079.572mil|Location2.Y=2090.822mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=2079.572mil|Location2.Y=2090.822mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-22(148.125mm,53.034mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5812.092mil|Location2.X=5823.342mil|Location1.Y=2111.856mil|Location2.Y=2123.106mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5812.092mil|Location2.X=5823.342mil|Location1.Y=2111.856mil|Location2.Y=2123.106mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-23(148.125mm,53.534mm) on Top Layer And Pad U1-24(148.125mm,54.034mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=2099.257mil|Location2.Y=2110.507mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=2099.257mil|Location2.Y=2110.507mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-23(148.125mm,53.534mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5845.95mil|Location2.X=5857.2mil|Location1.Y=2130.359mil|Location2.Y=2141.609mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5845.95mil|Location2.X=5857.2mil|Location1.Y=2130.359mil|Location2.Y=2141.609mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.081mm &lt; 0.254mm) Between Pad U1-24(148.125mm,54.034mm) on Top Layer And Pad U1-25(148.85mm,54.759mm) on Top Layer [Top Solder] Mask Sliver [0.081mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=2118.942mil|Location2.Y=2130.192mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5847.721mil|Location2.X=5858.971mil|Location1.Y=2118.942mil|Location2.Y=2130.192mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-24(148.125mm,54.034mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5864.454mil|Location2.X=5875.704mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5864.454mil|Location2.X=5875.704mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-25(148.85mm,54.759mm) on Top Layer And Pad U1-26(149.35mm,54.759mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5851.855mil|Location2.X=5863.105mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5851.855mil|Location2.X=5863.105mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-25(148.85mm,54.759mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5884.139mil|Location2.X=5895.389mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5884.139mil|Location2.X=5895.389mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-26(149.35mm,54.759mm) on Top Layer And Pad U1-27(149.85mm,54.759mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5871.54mil|Location2.X=5882.79mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5871.54mil|Location2.X=5882.79mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-26(149.35mm,54.759mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5903.824mil|Location2.X=5915.074mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5903.824mil|Location2.X=5915.074mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-27(149.85mm,54.759mm) on Top Layer And Pad U1-28(150.35mm,54.759mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5891.225mil|Location2.X=5902.475mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5891.225mil|Location2.X=5902.475mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-27(149.85mm,54.759mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5923.509mil|Location2.X=5934.759mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5923.509mil|Location2.X=5934.759mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-28(150.35mm,54.759mm) on Top Layer And Pad U1-29(150.85mm,54.759mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5910.91mil|Location2.X=5922.16mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5910.91mil|Location2.X=5922.16mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-28(150.35mm,54.759mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5943.194mil|Location2.X=5954.444mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5943.194mil|Location2.X=5954.444mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-29(150.85mm,54.759mm) on Top Layer And Pad U1-30(151.35mm,54.759mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5930.595mil|Location2.X=5941.845mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5930.595mil|Location2.X=5941.845mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-29(150.85mm,54.759mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6021.934mil|Location2.X=6033.184mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6021.934mil|Location2.X=6033.184mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-3(153.35mm,47.809mm) on Top Layer And Pad U1-4(152.85mm,47.809mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6034.532mil|Location2.X=6045.782mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6034.532mil|Location2.X=6045.782mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-3(153.35mm,47.809mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5962.879mil|Location2.X=5974.129mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5962.879mil|Location2.X=5974.129mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-30(151.35mm,54.759mm) on Top Layer And Pad U1-31(151.85mm,54.759mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5950.28mil|Location2.X=5961.53mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5950.28mil|Location2.X=5961.53mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-30(151.35mm,54.759mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5982.564mil|Location2.X=5993.814mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5982.564mil|Location2.X=5993.814mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-31(151.85mm,54.759mm) on Top Layer And Pad U1-32(152.35mm,54.759mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5969.966mil|Location2.X=5981.216mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5969.966mil|Location2.X=5981.216mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-31(151.85mm,54.759mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6002.249mil|Location2.X=6013.499mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6002.249mil|Location2.X=6013.499mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-32(152.35mm,54.759mm) on Top Layer And Pad U1-33(152.85mm,54.759mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5989.65mil|Location2.X=6000.9mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5989.65mil|Location2.X=6000.9mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-32(152.35mm,54.759mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6021.934mil|Location2.X=6033.184mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6021.934mil|Location2.X=6033.184mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-33(152.85mm,54.759mm) on Top Layer And Pad U1-34(153.35mm,54.759mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6009.336mil|Location2.X=6020.586mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6009.336mil|Location2.X=6020.586mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-33(152.85mm,54.759mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6041.619mil|Location2.X=6052.869mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6041.619mil|Location2.X=6052.869mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-34(153.35mm,54.759mm) on Top Layer And Pad U1-35(153.85mm,54.759mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6029.021mil|Location2.X=6040.271mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6029.021mil|Location2.X=6040.271mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-34(153.35mm,54.759mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6061.304mil|Location2.X=6072.554mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6061.304mil|Location2.X=6072.554mil|Location1.Y=2136.265mil|Location2.Y=2147.515mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-35(153.85mm,54.759mm) on Top Layer And Pad U1-36(154.35mm,54.759mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6048.706mil|Location2.X=6059.956mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6048.706mil|Location2.X=6059.956mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-35(153.85mm,54.759mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6079.808mil|Location2.X=6091.058mil|Location1.Y=2130.359mil|Location2.Y=2141.609mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6079.808mil|Location2.X=6091.058mil|Location1.Y=2130.359mil|Location2.Y=2141.609mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.081mm &lt; 0.254mm) Between Pad U1-36(154.35mm,54.759mm) on Top Layer And Pad U1-37(155.075mm,54.034mm) on Top Layer [Top Solder] Mask Sliver [0.081mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6068.391mil|Location2.X=6079.641mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6068.391mil|Location2.X=6079.641mil|Location1.Y=2128.588mil|Location2.Y=2139.838mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-36(154.35mm,54.759mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6085.713mil|Location2.X=6096.963mil|Location1.Y=2111.855mil|Location2.Y=2123.105mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6085.713mil|Location2.X=6096.963mil|Location1.Y=2111.855mil|Location2.Y=2123.105mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-37(155.075mm,54.034mm) on Top Layer And Pad U1-38(155.075mm,53.534mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=2118.942mil|Location2.Y=2130.192mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=2118.942mil|Location2.Y=2130.192mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-37(155.075mm,54.034mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6085.713mil|Location2.X=6096.963mil|Location1.Y=2092.17mil|Location2.Y=2103.42mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6085.713mil|Location2.X=6096.963mil|Location1.Y=2092.17mil|Location2.Y=2103.42mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-38(155.075mm,53.534mm) on Top Layer And Pad U1-39(155.075mm,53.034mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=2099.257mil|Location2.Y=2110.507mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=2099.257mil|Location2.Y=2110.507mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-38(155.075mm,53.534mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6085.713mil|Location2.X=6096.963mil|Location1.Y=2072.485mil|Location2.Y=2083.735mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6085.713mil|Location2.X=6096.963mil|Location1.Y=2072.485mil|Location2.Y=2083.735mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-39(155.075mm,53.034mm) on Top Layer And Pad U1-40(155.075mm,52.534mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=2079.572mil|Location2.Y=2090.822mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=2079.572mil|Location2.Y=2090.822mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-39(155.075mm,53.034mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6014.847mil|Location2.X=6026.097mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6014.847mil|Location2.X=6026.097mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-4(152.85mm,47.809mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6002.249mil|Location2.X=6013.499mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6002.249mil|Location2.X=6013.499mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-4(152.85mm,47.809mm) on Top Layer And Pad U1-5(152.35mm,47.809mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6113.666mil|Location2.X=6124.916mil|Location1.Y=2052.8mil|Location2.Y=2064.05mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6113.666mil|Location2.X=6124.916mil|Location1.Y=2052.8mil|Location2.Y=2064.05mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-40(155.075mm,52.534mm) on Top Layer And Pad U1-41(155.075mm,52.034mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=2059.887mil|Location2.Y=2071.137mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=2059.887mil|Location2.Y=2071.137mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-40(155.075mm,52.534mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6085.713mil|Location2.X=6096.963mil|Location1.Y=2033.115mil|Location2.Y=2044.365mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6085.713mil|Location2.X=6096.963mil|Location1.Y=2033.115mil|Location2.Y=2044.365mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-41(155.075mm,52.034mm) on Top Layer And Pad U1-42(155.075mm,51.534mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=2040.202mil|Location2.Y=2051.452mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=2040.202mil|Location2.Y=2051.452mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-41(155.075mm,52.034mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6085.713mil|Location2.X=6096.963mil|Location1.Y=2013.43mil|Location2.Y=2024.68mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6085.713mil|Location2.X=6096.963mil|Location1.Y=2013.43mil|Location2.Y=2024.68mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-42(155.075mm,51.534mm) on Top Layer And Pad U1-43(155.075mm,51.034mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=2020.517mil|Location2.Y=2031.767mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=2020.517mil|Location2.Y=2031.767mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-42(155.075mm,51.534mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6113.666mil|Location2.X=6124.916mil|Location1.Y=1993.745mil|Location2.Y=2004.995mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6113.666mil|Location2.X=6124.916mil|Location1.Y=1993.745mil|Location2.Y=2004.995mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-43(155.075mm,51.034mm) on Top Layer And Pad U1-44(155.075mm,50.534mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=2000.832mil|Location2.Y=2012.082mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=2000.832mil|Location2.Y=2012.082mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-43(155.075mm,51.034mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6085.713mil|Location2.X=6096.963mil|Location1.Y=1974.06mil|Location2.Y=1985.31mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6085.713mil|Location2.X=6096.963mil|Location1.Y=1974.06mil|Location2.Y=1985.31mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-44(155.075mm,50.534mm) on Top Layer And Pad U1-45(155.075mm,50.034mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=1981.147mil|Location2.Y=1992.397mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=1981.147mil|Location2.Y=1992.397mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-44(155.075mm,50.534mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6113.666mil|Location2.X=6124.916mil|Location1.Y=1954.375mil|Location2.Y=1965.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6113.666mil|Location2.X=6124.916mil|Location1.Y=1954.375mil|Location2.Y=1965.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-45(155.075mm,50.034mm) on Top Layer And Pad U1-46(155.075mm,49.534mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=1961.462mil|Location2.Y=1972.712mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=1961.462mil|Location2.Y=1972.712mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-45(155.075mm,50.034mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6085.713mil|Location2.X=6096.963mil|Location1.Y=1934.69mil|Location2.Y=1945.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6085.713mil|Location2.X=6096.963mil|Location1.Y=1934.69mil|Location2.Y=1945.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-46(155.075mm,49.534mm) on Top Layer And Pad U1-47(155.075mm,49.034mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=1941.777mil|Location2.Y=1953.027mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=1941.777mil|Location2.Y=1953.027mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-46(155.075mm,49.534mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6113.666mil|Location2.X=6124.916mil|Location1.Y=1915.005mil|Location2.Y=1926.255mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6113.666mil|Location2.X=6124.916mil|Location1.Y=1915.005mil|Location2.Y=1926.255mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-47(155.075mm,49.034mm) on Top Layer And Pad U1-48(155.075mm,48.534mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=1922.092mil|Location2.Y=1933.342mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=1922.092mil|Location2.Y=1933.342mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-47(155.075mm,49.034mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=1902.407mil|Location2.Y=1913.657mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6078.036mil|Location2.X=6089.286mil|Location1.Y=1902.407mil|Location2.Y=1913.657mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-48(155.075mm,48.534mm) on Top Layer And Pad U1-49(151.6mm,51.284mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5995.162mil|Location2.X=6006.412mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5995.162mil|Location2.X=6006.412mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-49(151.6mm,51.284mm) on Top Layer And Pad U1-5(152.35mm,47.809mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5975.477mil|Location2.X=5986.727mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5975.477mil|Location2.X=5986.727mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-49(151.6mm,51.284mm) on Top Layer And Pad U1-6(151.85mm,47.809mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5955.792mil|Location2.X=5967.042mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5955.792mil|Location2.X=5967.042mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-49(151.6mm,51.284mm) on Top Layer And Pad U1-7(151.35mm,47.809mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5936.107mil|Location2.X=5947.357mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5936.107mil|Location2.X=5947.357mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-49(151.6mm,51.284mm) on Top Layer And Pad U1-8(150.85mm,47.809mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5916.422mil|Location2.X=5927.672mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5916.422mil|Location2.X=5927.672mil|Location1.Y=1898.273mil|Location2.Y=1909.523mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-49(151.6mm,51.284mm) on Top Layer And Pad U1-9(150.35mm,47.809mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5982.564mil|Location2.X=5993.814mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5982.564mil|Location2.X=5993.814mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-5(152.35mm,47.809mm) on Top Layer And Pad U1-6(151.85mm,47.809mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5962.879mil|Location2.X=5974.129mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5962.879mil|Location2.X=5974.129mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-6(151.85mm,47.809mm) on Top Layer And Pad U1-7(151.35mm,47.809mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5943.194mil|Location2.X=5954.444mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5943.194mil|Location2.X=5954.444mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-7(151.35mm,47.809mm) on Top Layer And Pad U1-8(150.85mm,47.809mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5923.509mil|Location2.X=5934.759mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5923.509mil|Location2.X=5934.759mil|Location1.Y=1862.643mil|Location2.Y=1873.893mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.017mm &lt; 0.254mm) Between Pad U1-8(150.85mm,47.809mm) on Top Layer And Pad U1-9(150.35mm,47.809mm) on Top Layer [Top Solder] Mask Sliver [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5665.005mil|Location2.X=5676.255mil|Location1.Y=1993.745mil|Location2.Y=2004.995mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5665.005mil|Location2.X=5676.255mil|Location1.Y=1993.745mil|Location2.Y=2004.995mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.066mm &lt; 0.254mm) Between Pad U2-1(143.584mm,50.534mm) on Top Layer And Pad U2-16(144.284mm,51.234mm) on Top Layer [Top Solder] Mask Sliver [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5630.493mil|Location2.X=5641.743mil|Location1.Y=1974.06mil|Location2.Y=1985.31mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5630.493mil|Location2.X=5641.743mil|Location1.Y=1974.06mil|Location2.Y=1985.31mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U2-1(143.584mm,50.534mm) on Top Layer And Pad U2-2(143.584mm,50.034mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5744.666mil|Location2.X=5755.916mil|Location1.Y=1954.375mil|Location2.Y=1965.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5744.666mil|Location2.X=5755.916mil|Location1.Y=1954.375mil|Location2.Y=1965.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U2-10(146.484mm,49.534mm) on Top Layer And Pad U2-11(146.484mm,50.034mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5744.666mil|Location2.X=5755.916mil|Location1.Y=1934.69mil|Location2.Y=1945.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5744.666mil|Location2.X=5755.916mil|Location1.Y=1934.69mil|Location2.Y=1945.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U2-10(146.484mm,49.534mm) on Top Layer And Pad U2-9(146.484mm,49.034mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5744.666mil|Location2.X=5755.916mil|Location1.Y=1974.06mil|Location2.Y=1985.31mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5744.666mil|Location2.X=5755.916mil|Location1.Y=1974.06mil|Location2.Y=1985.31mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U2-11(146.484mm,50.034mm) on Top Layer And Pad U2-12(146.484mm,50.534mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5743.745mil|Location2.X=5754.995mil|Location1.Y=1993.745mil|Location2.Y=2004.995mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5743.745mil|Location2.X=5754.995mil|Location1.Y=1993.745mil|Location2.Y=2004.995mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.066mm &lt; 0.254mm) Between Pad U2-12(146.484mm,50.534mm) on Top Layer And Pad U2-13(145.784mm,51.234mm) on Top Layer [Top Solder] Mask Sliver [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5724.06mil|Location2.X=5735.31mil|Location1.Y=2028.257mil|Location2.Y=2039.507mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5724.06mil|Location2.X=5735.31mil|Location1.Y=2028.257mil|Location2.Y=2039.507mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U2-13(145.784mm,51.234mm) on Top Layer And Pad U2-14(145.284mm,51.234mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5704.375mil|Location2.X=5715.625mil|Location1.Y=1994.666mil|Location2.Y=2005.916mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5704.375mil|Location2.X=5715.625mil|Location1.Y=1994.666mil|Location2.Y=2005.916mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U2-14(145.284mm,51.234mm) on Top Layer And Pad U2-15(144.784mm,51.234mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5684.69mil|Location2.X=5695.94mil|Location1.Y=2028.257mil|Location2.Y=2039.507mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5684.69mil|Location2.X=5695.94mil|Location1.Y=2028.257mil|Location2.Y=2039.507mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U2-15(144.784mm,51.234mm) on Top Layer And Pad U2-16(144.284mm,51.234mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5630.493mil|Location2.X=5641.743mil|Location1.Y=1954.375mil|Location2.Y=1965.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5630.493mil|Location2.X=5641.743mil|Location1.Y=1954.375mil|Location2.Y=1965.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U2-2(143.584mm,50.034mm) on Top Layer And Pad U2-3(143.584mm,49.534mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5630.493mil|Location2.X=5641.743mil|Location1.Y=1934.69mil|Location2.Y=1945.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5630.493mil|Location2.X=5641.743mil|Location1.Y=1934.69mil|Location2.Y=1945.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U2-3(143.584mm,49.534mm) on Top Layer And Pad U2-4(143.584mm,49.034mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5665.005mil|Location2.X=5676.255mil|Location1.Y=1915.005mil|Location2.Y=1926.255mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5665.005mil|Location2.X=5676.255mil|Location1.Y=1915.005mil|Location2.Y=1926.255mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.066mm &lt; 0.254mm) Between Pad U2-4(143.584mm,49.034mm) on Top Layer And Pad U2-5(144.284mm,48.334mm) on Top Layer [Top Solder] Mask Sliver [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5684.69mil|Location2.X=5695.94mil|Location1.Y=1880.493mil|Location2.Y=1891.743mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5684.69mil|Location2.X=5695.94mil|Location1.Y=1880.493mil|Location2.Y=1891.743mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U2-5(144.284mm,48.334mm) on Top Layer And Pad U2-6(144.784mm,48.334mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5704.375mil|Location2.X=5715.625mil|Location1.Y=1914.084mil|Location2.Y=1925.334mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5704.375mil|Location2.X=5715.625mil|Location1.Y=1914.084mil|Location2.Y=1925.334mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U2-6(144.784mm,48.334mm) on Top Layer And Pad U2-7(145.284mm,48.334mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5724.06mil|Location2.X=5735.31mil|Location1.Y=1880.493mil|Location2.Y=1891.743mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5724.06mil|Location2.X=5735.31mil|Location1.Y=1880.493mil|Location2.Y=1891.743mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U2-7(145.284mm,48.334mm) on Top Layer And Pad U2-8(145.784mm,48.334mm) on Top Layer [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5743.745mil|Location2.X=5754.995mil|Location1.Y=1915.005mil|Location2.Y=1926.255mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5743.745mil|Location2.X=5754.995mil|Location1.Y=1915.005mil|Location2.Y=1926.255mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.066mm &lt; 0.254mm) Between Pad U2-8(145.784mm,48.334mm) on Top Layer And Pad U2-9(146.484mm,49.034mm) on Top Layer [Top Solder] Mask Sliver [0.066mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDLWI5TZBJUXP3PEDTKF04Y2B1JN2X0B25VNXGQXL35G4ZCMMHLYF"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5634.493mil|Location2.X=5645.743mil|Location1.Y=1991.284mil|Location2.Y=2002.534mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5634.493mil|Location2.X=5645.743mil|Location1.Y=1991.284mil|Location2.Y=2002.534mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.125mm &lt; 0.254mm) Between Pad U2-1(143.584mm,50.534mm) on Top Layer And Region (0 hole(s)) Top Overlay [Top Overlay] to [Top Solder] clearance [0.125mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDHCJV2VDO4VSEJJKPDMHEZGQHBGRWX4QHTZHTIOJ3QJMETB3H533E"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5672.859mil|Location2.X=5684.109mil|Location1.Y=1830.359mil|Location2.Y=1841.609mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5672.859mil|Location2.X=5684.109mil|Location1.Y=1830.359mil|Location2.Y=1841.609mil|Absolute=True">Silk To Silk Clearance Constraint: (0.128mm &lt; 0.254mm) Between Text "C3" (141.503mm,45.364mm) on Top Overlay And Text "C4" (144.424mm,45.364mm) on Top Overlay Silk Text to Silk Clearance [0.128mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5787.859mil|Location2.X=5799.109mil|Location1.Y=1810.365mil|Location2.Y=1821.615mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\vbank\Documents\GitHub\Student-2026\Altium\Banshchikov\Banshchikov.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5787.859mil|Location2.X=5799.109mil|Location1.Y=1810.365mil|Location2.Y=1821.615mil|Absolute=True">Silk To Silk Clearance Constraint: (0.128mm &lt; 0.254mm) Between Text "C4" (144.424mm,45.364mm) on Top Overlay And Text "C5" (147.345mm,45.364mm) on Top Overlay Silk Text to Silk Clearance [0.128mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>
