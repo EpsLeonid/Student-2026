@@ -1,0 +1,32 @@
+|RECORD=BOM|VERSION=6|FILENAME=D:\git_projects\Student-2026\Altium\Kunc_Variant4\Kunc_Variant4.BomDoc|KIND=ALTIUM_DESIGNER_LIVEBOM|DATE=17.12.2026|TIME=09:11:40|CURRENCY=USD|PRODUCTIONQUANTITY=1|PERUNITTARGETPRICE=0|PERUNITACTUALPRICE=0
+|RECORD=GeneralOptions|OPENEXPORTED=False|ADDTOPROJECT=False|FORCEFIT=False|NOTFITTED=False|TEMPLATEFILENAME=|BATCHMODE=0|SUPPLIERPRODQTY=0|SUPPLIERAUTOQTY=False|SUPPLIERUSECACHEDPRICING=False|SUPPLIERCURRENCY=|SOLUTIONSPERITEM=1|SUPPLIERSPERSOLUTION=1|DISPLAYTOTALROW=False|DISPLAYSUBTOTALSFORGROUPS=False|INCLUDEPCBPARAMETERS=False|INCLUDEDBPARAMETERS=False|INCLUDEVAULTPARAMETERS=False|INCLUDECLOUDPARAMETERS=False|INCLUDEDOCUMENTPARAMETERS=False|FILTEROUTRISKYSOLUTIONS=True|DESIGNATORGROUPING=No
+|RECORD=SortOrderOptions|SORTORDER=
+|RECORD=GroupOrderOptions|GROUPORDER=
+|RECORD=VisibleOrderOptions|VISIBLEORDER=Line #=100!Comment=100!Description=100!Designator=100!Quantity=100!Manufacturer 1=100!Manufacturer Part Number 1=100!Manufacturer Lifecycle 1=100!Supplier 1=100!Supplier Part Number 1=100!Supplier Unit Price 1=100!Supplier Subtotal 1=100
+|RECORD=VisibleOrderOptions2|BASEVIEW=Line #=-1!Comment=-1!Description=-1!Designator=-1!Quantity=-1!Manufacturer 1=-1!Manufacturer Part Number 1=-1!Manufacturer Lifecycle 1=-1!Supplier 1=-1!Supplier Part Number 1=-1!Supplier Unit Price 1=-1!Supplier Subtotal 1=-1|FLATVIEW=Line #=-1!Comment=-1!Description=-1!Designator=-1!Manufacturer 1=-1!Manufacturer Part Number 1=-1!Manufacturer Lifecycle 1=-1!Supplier 1=-1!Supplier Part Number 1=-1!Supplier Unit Price 1=-1!Supplier Subtotal 1=-1|CONSOLIDATEDVIEW=Line #=-1!Comment=-1!Description=-1!Designator=-1!Quantity=-1!Manufacturer 1=-1!Manufacturer Part Number 1=-1!Manufacturer Lifecycle 1=-1!Supplier 1=-1!Supplier Part Number 1=-1!Supplier Unit Price 1=-1!Supplier Subtotal 1=-1
+|RECORD=CustomColumns|CUSTOMCOLUMNS=
+|RECORD=ColumnsAliases|COLUMNSALIASES=Comment=Name
+|RECORD=FilterOptions|FILTER=
+|RECORD=CheckGroupCompParamsOptions|CHECKGROUPCOMPPARAMS=Comment=0,Description=0,Value=0,Footprint=1
+|RECORD=ManufacturerLinkOptions|MANUFACTURERLINKPARAMETERS=
+|RECORD=FavoriteSuppliers|PARTSOURCES=|SUPPLIERS=|USESUPPLIERORDER=False
+|RECORD=CheckOptions|CHECKLEVELS=
+|RECORD=ExternalCheckOptions|CHECKLEVELS=
+|RECORD=LineNumberingOptions|STARTVALUE=|INCREMENT=
+|RECORD=Catalog|DBLINKFILEPATH=
+|RECORD=CatalogItem|ITEMTYPE=Automatic-NonVault|UNIQUEID=V4.SchLib\ADS61B49|DESIGNITEMID=ADS61B49|ITEMSOURCE=V4.SchLib|STATUS=Unknown|DESCRIPTION=|USERCOMMENTS=ADS61B49|NOTE=|LINENUMBER=|SELECTEDPARAMETERSHASH=,ADS61B49|COMPONENTPARAMETERS=Comment=ADS61B49,"Component Kind=Standard",Description=,Footprint=,"Ibis Model=","Library Name=V4.SchLib","Library Reference=ADS61B49",PCB3D=,"Pin Info=","Signal Integrity=",Simulation=|CUSTOMPARAMETERS=
+|RECORD=PartChoiceGroups|GROUPBYFIELDCOUNT=0
+|RECORD=CatalogItem|ITEMTYPE=Automatic-NonVault|UNIQUEID=V4.SchLib\Capacitor|DESIGNITEMID=Capacitor|ITEMSOURCE=V4.SchLib|STATUS=Unknown|DESCRIPTION=|USERCOMMENTS=82pF|NOTE=|LINENUMBER=|SELECTEDPARAMETERSHASH=,82pF|COMPONENTPARAMETERS=Comment=82pF,"Component Kind=Standard",Description=,Footprint=,"Ibis Model=","Library Name=V4.SchLib","Library Reference=Capacitor",PCB3D=,"Pin Info=","Signal Integrity=",Simulation=|CUSTOMPARAMETERS=
+|RECORD=PartChoiceGroups|GROUPBYFIELDCOUNT=0
+|RECORD=CatalogItem|ITEMTYPE=Automatic-NonVault|UNIQUEID=V4.SchLib\Capacitor|DESIGNITEMID=Capacitor|ITEMSOURCE=V4.SchLib|STATUS=Unknown|DESCRIPTION=|USERCOMMENTS=0.1 uF|NOTE=|LINENUMBER=|SELECTEDPARAMETERSHASH=,"0.1 uF"|COMPONENTPARAMETERS="Comment=0.1 uF","Component Kind=Standard",Description=,Footprint=,"Ibis Model=","Library Name=V4.SchLib","Library Reference=Capacitor",PCB3D=,"Pin Info=","Signal Integrity=",Simulation=|CUSTOMPARAMETERS=
+|RECORD=PartChoiceGroups|GROUPBYFIELDCOUNT=0
+|RECORD=CatalogItem|ITEMTYPE=Automatic-NonVault|UNIQUEID=V4.SchLib\ADA4932-1|DESIGNITEMID=ADA4932-1|ITEMSOURCE=V4.SchLib|STATUS=Unknown|DESCRIPTION=|USERCOMMENTS=ADA4932-1|NOTE=|LINENUMBER=|SELECTEDPARAMETERSHASH=,ADA4932-1|COMPONENTPARAMETERS=Comment=ADA4932-1,"Component Kind=Standard",Description=,Footprint=LFCSP16_ADA4932,"Ibis Model=","Library Name=V4.SchLib","Library Reference=ADA4932-1",PCB3D=,"Pin Info=","Signal Integrity=",Simulation=|CUSTOMPARAMETERS=
+|RECORD=PartChoiceGroups|GROUPBYFIELDCOUNT=0
+|RECORD=CatalogItem|ITEMTYPE=Automatic-NonVault|UNIQUEID=V4.SchLib\Resistor|DESIGNITEMID=Resistor|ITEMSOURCE=V4.SchLib|STATUS=Unknown|DESCRIPTION=|USERCOMMENTS=1000|NOTE=|LINENUMBER=|SELECTEDPARAMETERSHASH=,1000|COMPONENTPARAMETERS=Comment=1000,"Component Kind=Standard",Description=,Footprint=,"Ibis Model=","Library Name=V4.SchLib","Library Reference=Resistor",PCB3D=,"Pin Info=","Signal Integrity=",Simulation=|CUSTOMPARAMETERS=
+|RECORD=PartChoiceGroups|GROUPBYFIELDCOUNT=0
+|RECORD=CatalogItem|ITEMTYPE=Automatic-NonVault|UNIQUEID=V4.SchLib\Resistor|DESIGNITEMID=Resistor|ITEMSOURCE=V4.SchLib|STATUS=Unknown|DESCRIPTION=|USERCOMMENTS=500|NOTE=|LINENUMBER=|SELECTEDPARAMETERSHASH=,500|COMPONENTPARAMETERS=Comment=500,"Component Kind=Standard",Description=,Footprint=,"Ibis Model=","Library Name=V4.SchLib","Library Reference=Resistor",PCB3D=,"Pin Info=","Signal Integrity=",Simulation=|CUSTOMPARAMETERS=
+|RECORD=PartChoiceGroups|GROUPBYFIELDCOUNT=0
+|RECORD=CatalogItem|ITEMTYPE=Automatic-NonVault|UNIQUEID=V4.SchLib\Resistor|DESIGNITEMID=Resistor|ITEMSOURCE=V4.SchLib|STATUS=Unknown|DESCRIPTION=|USERCOMMENTS=499|NOTE=|LINENUMBER=|SELECTEDPARAMETERSHASH=,499|COMPONENTPARAMETERS=Comment=499,"Component Kind=Standard",Description=,Footprint=,"Ibis Model=","Library Name=V4.SchLib","Library Reference=Resistor",PCB3D=,"Pin Info=","Signal Integrity=",Simulation=|CUSTOMPARAMETERS=
+|RECORD=PartChoiceGroups|GROUPBYFIELDCOUNT=0
+|RECORD=CatalogItem|ITEMTYPE=Automatic-NonVault|UNIQUEID=V4.SchLib\Resistor|DESIGNITEMID=Resistor|ITEMSOURCE=V4.SchLib|STATUS=Unknown|DESCRIPTION=|USERCOMMENTS=5.1|NOTE=|LINENUMBER=|SELECTEDPARAMETERSHASH=,5.1|COMPONENTPARAMETERS=Comment=5.1,"Component Kind=Standard",Description=,Footprint=,"Ibis Model=","Library Name=V4.SchLib","Library Reference=Resistor",PCB3D=,"Pin Info=","Signal Integrity=",Simulation=|CUSTOMPARAMETERS=
+|RECORD=PartChoiceGroups|GROUPBYFIELDCOUNT=0
